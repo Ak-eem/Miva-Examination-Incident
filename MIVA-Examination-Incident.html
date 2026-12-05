@@ -2,151 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17354d">
-<title>MIVA Examination Incident | Complaints Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Miva Examination Incident Report</title>
 <style>
-:root{color-scheme:light;--ink:#203344;--muted:#5f7180;--navy:#17354d;--blue:#28658a;--line:#d8e1e8;--bg:#f3f6f8;--warn:#8a4b18}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1120px;margin:auto;padding:24px 20px 40px}header{background:var(--navy);color:white;border-radius:15px;padding:23px 27px;display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#c7d7e2;font-weight:700}h1{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:6px 0 8px}header p{margin:0;color:#d7e3eb}.head-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:200px}.headstats{text-align:right;min-width:165px}.headstats strong{display:block;font-size:1.5rem}.headstats span{display:block;font-size:.8rem;color:#d7e3eb}.headstats #updated{margin-top:6px}.role-note{font-size:.88rem;max-width:720px;margin-top:10px!important}.toolbar{display:grid;grid-template-columns:minmax(200px,1fr) minmax(175px,240px) auto auto;gap:11px;align-items:end;margin:20px 0}.field label{display:block;font-weight:650;font-size:.83rem;margin-bottom:5px}input,select,button{font:inherit}input[type=search],select{height:44px;width:100%;padding:0 11px;border:1px solid #bdcbd5;border-radius:9px;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #85b9d5;outline-offset:2px}.btn{min-height:44px;padding:8px 14px;border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:white;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:#205575}.btn.secondary{background:white;color:var(--blue)}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:10px 0 12px}.heading h2{margin:0;color:var(--navy);font-size:1.2rem}.heading p{margin:3px 0 0;color:var(--muted);font-size:.88rem}.match-count{color:var(--muted);font-size:.84rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{width:100%;text-align:left;color:inherit;border:1px solid var(--line);border-radius:12px;background:white;padding:15px;box-shadow:0 2px 10px #1930410e;cursor:pointer}.card:hover{border-color:#88a9bd;box-shadow:0 4px 14px #19304119}.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cat{font-weight:700;color:var(--navy);line-height:1.35}.num{font-size:1.25rem;font-weight:750;color:var(--navy)}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.8rem}.severe{color:var(--warn);font-weight:650}.track{height:7px;background:#e7edf1;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;background:#5485a2;border-radius:99px}.caption{font-size:.74rem;color:var(--muted);margin-top:5px}.empty{padding:15px 17px;color:var(--muted);background:white;border:1px dashed #bfccd5;border-radius:12px;margin:0 0 12px}.summary-strip{display:grid;grid-template-columns:repeat(2,minmax(140px,.65fr)) minmax(250px,2fr);gap:10px;margin:15px 0 22px}.summary-metric,.level-breakdown{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 15px}.summary-metric .label,.level-title{display:block;color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.summary-metric strong{display:block;color:var(--navy);font-size:1.35rem}.levels{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.level-pill{background:#eaf2f7;color:#315a73;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:650}.detail{margin-top:18px}.back{margin-bottom:15px}.sub{margin:4px 0 0;color:var(--muted);font-size:.9rem}.list{display:grid;gap:12px;margin-top:14px}.item{padding:16px 17px;background:white;border:1px solid var(--line);border-radius:12px}.itemhead{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e7edf1;padding-bottom:10px;margin-bottom:10px}.item h3{font-size:1rem;margin:0;color:var(--navy)}.date{font-size:.82rem;color:var(--muted);white-space:nowrap}.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.badge{padding:3px 9px;border-radius:99px;background:#eaf2f7;color:#315a73;font-size:.76rem;font-weight:650}.badge.severe{background:#fff4e8;color:var(--warn)}.description{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.fact .label{display:block;color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase}.value{display:block;overflow-wrap:anywhere}.value a{color:#1d6288}.status{font-size:.82rem;color:#28614a;margin:8px 0 0}.status.error{color:#8a3118}.inline-message{font-size:.8rem;color:#ffe2b0;text-align:right}.summary-info{font-size:.84rem;color:var(--muted);margin:4px 0 12px}[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.level-breakdown{grid-column:1/-1}}@media(max-width:600px){.shell{padding:15px 13px 30px}header{padding:20px;align-items:flex-start;flex-direction:column}.head-actions{align-items:flex-start;min-width:0}.headstats{text-align:left}.toolbar,.grid,.facts{grid-template-columns:1fr}.toolbar .btn{width:100%}.heading{align-items:flex-start;flex-direction:column}.itemhead{flex-direction:column}.date{white-space:normal}.summary-strip{grid-template-columns:1fr}.level-breakdown{grid-column:auto}}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b4d;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:720px;margin:auto;padding:18px 14px 40px}
+header{background:#102a43;color:#fff;padding:24px 20px;border-radius:18px;margin-bottom:18px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:23px;line-height:1.2;margin:9px 0}header p{font-size:14px;line-height:1.55;margin:10px 0 0;color:#e6edf5}
+.notice{background:#fff8e6;border:1px solid #f1d28a;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin:14px 0}
+form{background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:18px}
+.section{font-weight:700;font-size:16px;margin:8px 0 16px;color:#102a43}
+.field{margin:0 0 17px}label,.question{display:block;font-weight:650;font-size:14px;margin-bottom:7px}
+.req{color:#b42318}input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172b4d}
+textarea{min-height:112px;resize:vertical}
+.choices{display:grid;gap:9px}.choice{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;line-height:1.4}.choice input{width:19px;height:19px;flex:0 0 19px;margin:0;accent-color:#176b87}
+small{display:block;color:#62748a;margin-top:5px;line-height:1.4}
+button{width:100%;border:0;border-radius:11px;padding:14px 16px;background:#176b87;color:#fff;font:700 16px system-ui;cursor:pointer;margin-top:8px}
+#result{display:none;background:#eaf7ef;border:1px solid #a6d9b8;color:#14532d;padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}
+footer{text-align:center;color:#64748b;font-size:12px;margin-top:16px}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="wrap">
 <header>
-  <div>
-    <div class="eyebrow">Miva Open University · Student support</div>
-    <h1>Examination incident &amp; complaints</h1>
-    <p>A clear view of reported learning, assessment and examination issues.</p>
-    <p class="role-note">For MIVA Student Support staff: review student-submitted incidents and identify recurring examination and learning issues.</p>
-  </div>
-  <div class="head-actions">
-    <a id="form-action" class="btn secondary" target="_blank" rel="noopener noreferrer">Submit a complaint</a>
-    <div id="form-message" class="inline-message" role="status" aria-live="polite" hidden></div>
-    <div class="headstats" aria-live="polite">
-      <strong id="total">0</strong><span>complaints loaded</span>
-      <span id="updated">Not yet updated</span>
-    </div>
-  </div>
+<div class="eyebrow">Miva Open University</div>
+<h1>Examination Incident &amp; Complaint Report</h1>
+<p>For all Computer Science and Cybersecurity students. Use this form to document a problem experienced during one examination.</p>
 </header>
-<main>
-<section id="summary" aria-labelledby="summary-title">
-  <div class="toolbar">
-    <div class="field"><label for="search">Search complaints</label><input id="search" type="search" placeholder="Search description, category, student, URL, level" autocomplete="off"></div>
-    <div class="field"><label for="impact">Impact level</label><select id="impact"><option value="">All impact levels</option></select></div>
-    <button class="btn" id="export" type="button">Download text</button>
-    <button class="btn secondary" id="copy" type="button">Copy summary</button>
-  </div>
-  <div id="load-status" class="empty" role="status" aria-live="polite" hidden></div>
-  <div id="summary-strip" class="summary-strip" aria-label="Complaint summary"></div>
-  <div class="heading"><div><h2 id="summary-title">Responses by category</h2><p>Select a category to review its complaints.</p></div><div class="match-count" id="match-count" aria-live="polite"></div></div>
-  <div id="no-results" class="empty" role="status" hidden></div>
-  <div id="grid" class="grid" aria-live="polite"></div>
-  <p id="copy-status" class="status" role="status" aria-live="polite"></p>
-</section>
-<section id="detail" class="detail" aria-labelledby="detail-title" hidden>
-  <div class="back"><a class="btn secondary" href="#/">Back to category summary</a></div>
-  <div class="heading"><div><h2 id="detail-title"></h2><p class="sub" id="detail-sub"></p></div></div>
-  <div id="detail-empty" class="empty" role="status" hidden></div>
-  <div id="list" class="list"></div>
-</section>
-</main>
+<div class="notice"><strong>Important:</strong> Submit a separate report for each affected examination/course. Give accurate details. This file is a phone-friendly form template; it does not transmit responses to the university until connected to an online form service.</div>
+<form id="incidentForm">
+<div class="section">Student information</div>
+<div class="field"><label for="name">Full name <span class="req">*</span></label><input id="name" name="Full name" required autocomplete="name"></div>
+<div class="field"><label for="matric">Matriculation number <span class="req">*</span></label><input id="matric" name="Matriculation number" required></div>
+<div class="field"><label for="programme">Programme of study <span class="req">*</span></label><select id="programme" name="Programme of study" required><option value="">Choose one</option><option>Computer Science</option><option>Cybersecurity</option></select></div>
+<div class="field"><label for="level">Academic level <span class="req">*</span></label><select id="level" name="Academic level" required><option value="">Choose level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+<div class="section">Examination details</div>
+<div class="field"><label for="centre">Examination centre <span class="req">*</span></label><input id="centre" name="Examination centre" required></div>
+<div class="field"><label for="state">State where the centre is located <span class="req">*</span></label><input id="state" name="State" required></div>
+<div class="field"><label for="code">Course code <span class="req">*</span></label><input id="code" name="Course code" required></div>
+<div class="field"><label for="title">Course title <span class="req">*</span></label><input id="title" name="Course title" required></div>
+<div class="field"><label for="date">Date of examination <span class="req">*</span></label><input id="date" name="Date of examination" type="date" required></div>
+<div class="section">Incident details</div>
+<div class="field"><span class="question">What problems did you experience? <span class="req">*</span></span><small>Select all that apply.</small><div class="choices" id="problems">
+<label class="choice"><input type="checkbox" value="Computer malfunction">Computer malfunction</label>
+<label class="choice"><input type="checkbox" value="Computer freezing or hanging">Computer freezing or hanging</label>
+<label class="choice"><input type="checkbox" value="Poor internet connectivity">Poor internet connectivity</label>
+<label class="choice"><input type="checkbox" value="Internet/network failure">Internet/network failure</label>
+<label class="choice"><input type="checkbox" value="Unable to log in">Unable to log in</label>
+<label class="choice"><input type="checkbox" value="Examination portal crashed">Examination portal crashed</label>
+<label class="choice"><input type="checkbox" value="Questions failed to load">Questions failed to load</label>
+<label class="choice"><input type="checkbox" value="Unable to submit answers">Unable to submit answers</label>
+<label class="choice"><input type="checkbox" value="Power outage">Power outage</label>
+<label class="choice"><input type="checkbox" value="Insufficient working computers">Insufficient working computers</label>
+<label class="choice"><input type="checkbox" value="Delayed examination commencement">Delayed examination commencement</label>
+<label class="choice"><input type="checkbox" value="Examination terminated unexpectedly">Examination terminated unexpectedly</label>
+<label class="choice"><input type="checkbox" value="Examination time lost">Examination time lost</label>
+<label class="choice"><input type="checkbox" value="Invigilation/centre management issue">Invigilation/centre management issue</label>
+<label class="choice"><input type="checkbox" value="Other">Other</label>
+</div></div>
+<div class="field"><label for="description">Describe exactly what happened <span class="req">*</span></label><textarea id="description" name="Description" required placeholder="Explain what happened and how it affected your examination."></textarea></div>
+<div class="field"><label for="duration">Approximately how long did the problem last? <span class="req">*</span></label><select id="duration" name="Duration" required><option value="">Choose one</option><option>Less than 5 minutes</option><option>5–15 minutes</option><option>16–30 minutes</option><option>31–60 minutes</option><option>More than 1 hour</option><option>Throughout the examination</option><option>Not sure</option></select></div>
+<div class="field"><label for="impact">How did the problem affect your examination? <span class="req">*</span></label><select id="impact" name="Impact" required><option value="">Choose one</option><option>No significant effect</option><option>I lost some examination time</option><option>I could not answer some questions</option><option>I could not complete the examination</option><option>I was unable to participate in the examination</option><option>Other</option></select></div>
+<div class="field"><label for="extra">Was additional examination time provided? <span class="req">*</span></label><select id="extra" name="Additional time" required><option value="">Choose one</option><option>Yes, sufficient additional time</option><option>Yes, but insufficient additional time</option><option>No additional time was provided</option><option>Not applicable</option></select></div>
+<div class="field"><label for="reported">Did you report the problem to an invigilator or centre administrator? <span class="req">*</span></label><select id="reported" name="Reported" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>I tried, but nobody responded</option></select></div>
+<div class="field"><label for="action">What action did the examination centre take?</label><textarea id="action" name="Centre action" placeholder="Optional"></textarea></div>
+<div class="field"><span class="question">Declaration <span class="req">*</span></span><label class="choice"><input id="declaration" type="checkbox" required><span>I confirm that this report is accurate and reflects my actual examination experience.</span></label></div>
+<button type="submit">Prepare my report</button>
+<div id="result" role="status"></div>
+</form>
+<footer>Miva Open University · Computer Science &amp; Cybersecurity</footer>
 </div>
 <script>
-// Published CSV URL: paste the published spreadsheet CSV link here; an empty value loads no responses.
-const SHEET_CSV_URL = '';
-// Complaint form URL: set this to the student complaint form; leave empty to show an inline configuration message.
-const FORM_URL = '';
-const CATEGORIES = ['LMS / portal access','504 errors or slow loading','Exams & assessments','Course materials not uploaded','Fees & payments','Lecturer communication','Timetable','Results & grades','Other'];
-const SLUGS = {'LMS / portal access':'lms-portal-access','504 errors or slow loading':'504-errors-or-slow-loading','Exams & assessments':'exams-assessments','Course materials not uploaded':'course-materials-not-uploaded','Fees & payments':'fees-payments','Lecturer communication':'lecturer-communication','Timetable':'timetable','Results & grades':'results-grades','Other':'other'};
-const SEVERE = new Set(['cannot submit anything','i have missed a deadline']);
-const $ = id => document.getElementById(id);
-let complaints = [], lastUpdated = null, loadError = false;
-function norm(value){return String(value ?? '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')}
-function cat(value){return CATEGORIES.find(c=>norm(c)===norm(value)) || 'Other'}
-function severe(item){return SEVERE.has(String(item.impact || '').trim().toLowerCase())}
-function parseCSV(text){
-  if(text.charCodeAt(0)===65279) text=text.slice(1);
-  const rows=[]; let row=[], cell='', quoted=false;
-  for(let i=0;i<text.length;i++){
-    const ch=text[i];
-    if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
-    else if(ch===','&&!quoted){row.push(cell);cell=''}
-    else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);cell='';if(row.some(v=>v.trim()))rows.push(row);row=[]}
-    else cell+=ch;
-  }
-  if(cell||row.length){row.push(cell);if(row.some(v=>v.trim()))rows.push(row)}
-  if(rows.length<2)return [];
-  const headers=rows[0].map(norm);
-  const indexOf=aliases=>headers.findIndex(header=>aliases.some(alias=>header===norm(alias)));
-  const columns={
-    date:indexOf(['date','date submitted','timestamp','submitted at','date of incident','date of complaint']),
-    category:indexOf(['category','complaint type','issue type','type of issue','nature of complaint','problem category']),
-    level:indexOf(['academic level','level','year of study','study level','class']),
-    description:indexOf(['description','describe the issue','what happened','incident details','complaint details','details']),
-    page:indexOf(['page url','url','page','website','link','where did this happen']),
-    impact:indexOf(['impact','how did the problem affect','how did this affect','effect on','impact level']),
-    reported:indexOf(['reported to miva','reported to','did you report','who did you report','reported','notified']),
-    name:indexOf(['name','full name','student name','complainant name','respondent name']),
-    matric:indexOf(['matric','matric no','matric number','matriculation number','matriculation no','student id','registration number','registration no']),
-    programme:indexOf(['programme','program','programme of study','program of study','course of study','course programme'])
-  };
-  const value=(r,key)=>columns[key]<0?'':String(r[columns[key]]||'').trim();
-  return rows.slice(1).map(r=>({date:value(r,'date'),category:cat(value(r,'category')),level:value(r,'level'),description:value(r,'description'),page:value(r,'page'),impact:value(r,'impact'),reported:value(r,'reported'),name:value(r,'name'),matric:value(r,'matric'),programme:value(r,'programme')})).filter(item=>Object.values(item).some(v=>String(v).trim()));
-}
-function filteredItems(category){
-  let out=complaints.filter(item=>cat(item.category)===category && (!$('impact').value || item.impact===$('impact').value));
-  const query=$('search').value.trim().toLowerCase();
-  if(query)out=out.filter(item=>[item.category,item.date,item.level,item.description,item.page,item.impact,item.reported,item.name,item.matric,item.programme].join(' ').toLowerCase().includes(query));
-  return out;
-}
-function drawSummary(){
-  const query=$('search').value.trim(), entries=CATEGORIES.map((name,index)=>({name,index,items:filteredItems(name)})).filter(entry=>!query||norm(entry.name).includes(norm(query))||entry.items.length);
-  const visible=entries.flatMap(entry=>entry.items), levels=new Map(), identities=new Set();
-  visible.forEach(item=>{const level=item.level||'—';levels.set(level,(levels.get(level)||0)+1);const key=item.matric?`matric:${norm(item.matric)}`:item.name?`name:${norm(item.name)}`:'';if(key)identities.add(key)});
-  const levelTags=[...levels].sort((a,b)=>a[0].localeCompare(b[0])).map(([level,count])=>`<span class="level-pill">${escapeHTML(level)}: ${count}</span>`).join('')||'<span class="level-pill">No level data</span>';
-  $('summary-strip').innerHTML=`<div class="summary-metric"><span class="label">Complaints</span><strong>${visible.length}</strong></div><div class="summary-metric"><span class="label">Unique students</span><strong>${identities.size}</strong></div><div class="level-breakdown"><span class="level-title">Level breakdown · complaints</span><div class="levels">${levelTags}</div></div>`;
-  const total=visible.length, max=Math.max(0,...entries.map(entry=>entry.items.length)), grid=$('grid');grid.replaceChildren();
-  $('match-count').textContent=`Showing ${total} matching complaint${total===1?'':'s'}`;
-  $('no-results').hidden=total>0||complaints.length===0;
-  $('no-results').textContent='No categories or complaints match this search and impact level.';
-  entries.sort((a,b)=>b.items.length-a.items.length||a.index-b.index).forEach(entry=>{
-    const count=entry.items.length, urgent=entry.items.filter(severe).length, percent=total?Math.round(count/total*100):0;
-    const button=document.createElement('button');button.type='button';button.className='card';button.setAttribute('aria-label',`${entry.name}: ${count} complaints, ${urgent} severe`);
-    button.innerHTML=`<div class="top"><span class="cat"></span><span class="num">${count}</span></div><div class="stats"><span class="share">${percent}% of matches</span><span class="severe-count">${urgent} severe</span></div><div class="track" aria-hidden="true"><div class="bar" style="width:${max?Math.round(count/max*100):0}%"></div></div><div class="caption">Relative volume</div>`;
-    button.querySelector('.cat').textContent=entry.name;button.onclick=()=>{location.hash=`#/category/${SLUGS[entry.name]}`};grid.append(button);
-  });
-}
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function timeNum(value){if(!value)return 0;const d=/^\d{4}-\d\d-\d\d$/.test(value)?new Date(value+'T12:00:00'):new Date(value);return Number.isNaN(d.getTime())?0:d.getTime()}
-function addFact(parent,label,value,link){const box=document.createElement('div'),l=document.createElement('span'),v=document.createElement('span');l.className='label';l.textContent=label;v.className='value';if(link&&value){try{const url=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=value;v.append(a)}catch(_){v.textContent=value}}else v.textContent=value||'—';box.className='fact';box.append(l,v);parent.append(box)}
-function drawDetail(category){
-  $('detail-title').textContent=category;const items=filteredItems(category).sort((a,b)=>timeNum(b.date)-timeNum(a.date)),list=$('list'),empty=$('detail-empty');
-  $('detail-sub').textContent=`${items.length} complaint${items.length===1?'':'s'} in this category`;
-  list.replaceChildren();empty.hidden=items.length>0;
-  empty.textContent=complaints.length?'No complaints in this category match the current search and impact level.':'No responses have been loaded yet. Add a published CSV link to SHEET_CSV_URL to load complaints.';
-  items.forEach(item=>{
-    const article=document.createElement('article'),head=document.createElement('div'),wrap=document.createElement('div'),title=document.createElement('h3'),badges=document.createElement('div'),date=document.createElement('time'),description=document.createElement('p'),facts=document.createElement('div');
-    article.className='item';head.className='itemhead';wrap.className='itemtitle';title.textContent=item.name||'Anonymous';badges.className='badges';
-    const level=document.createElement('span');level.className='badge';level.textContent=item.level||'—';badges.append(level);
-    if(item.impact){const impact=document.createElement('span');impact.className='badge'+(severe(item)?' severe':'');impact.textContent=item.impact;badges.append(impact)}
-    wrap.append(title,badges);date.className='date';date.textContent=item.date?(timeNum(item.date)?new Date(timeNum(item.date)).toLocaleDateString():item.date):'Date not provided';if(timeNum(item.date))date.dateTime=new Date(timeNum(item.date)).toISOString();head.append(wrap,date);
-    description.className='description';description.textContent=item.description||'No description provided.';facts.className='facts';
-    addFact(facts,'Matric number',item.matric||'—');addFact(facts,'Level',item.level||'—');addFact(facts,'Programme',item.programme||'—');addFact(facts,'Page / URL',item.page,true);addFact(facts,'Reported to MIVA',item.reported||'—');
-    article.append(head,description,facts);list.append(article);
-  });
-}
-function route(){const hash=location.hash||'#/';if(hash==='#'||hash==='#/'){ $('summary').hidden=false;$('detail').hidden=true;drawSummary();return }
-  const match=hash.match(/^#\/category\/([^/?#]+)$/);if(match){const category=CATEGORIES.find(name=>SLUGS[name]===decodeURIComponent(match[1]));if(category){$('summary').hidden=true;$('detail').hidden=false;drawDetail(category);return}}
-  location.replace('#/');
-}
-function summaryText(){const rows=CATEGORIES.map(category=>[category,filteredItems(category)]),visible=rows.reduce((n,row)=>n+row[1].length,0),unique=new Set();rows.flatMap(row=>row[1]).forEach(item=>{const key=item.matric?`matric:${norm(item.matric)}`:item.name?`name:${norm(item.name)}`:'';if(key)unique.add(key)});const levels=new Map();rows.flatMap(row=>row[1]).forEach(item=>{const level=item.level||'—';levels.set(level,(levels.get(level)||0)+1)});return ['MIVA examination incident and complaints summary',`Generated: ${new Date().toLocaleString()}`,`Complaints matching current filters: ${visible}`,`Unique students: ${unique.size}`,`Level breakdown: ${[...levels].map(([level,count])=>`${level}: ${count}`).join(', ')||'No level data'}`,'','Category counts:',...rows.map(([category,items])=>`- ${category}: ${items.length}`)].join('\n')}
-async function copySummary(){const text=summaryText();try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();if(!document.execCommand('copy'))throw new Error('copy failed');area.remove()}$('copy-status').textContent='Plain-text summary copied.'}catch(_){$('copy-status').textContent=`Copy failed. Summary:\n${text}`}}
-function exportSummary(){const url=URL.createObjectURL(new Blob([summaryText()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='miva-complaints-summary.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
-async function load(){complaints=[];lastUpdated=null;loadError=false;if(SHEET_CSV_URL.trim()){try{const response=await fetch(SHEET_CSV_URL.trim(),{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);complaints=parseCSV(await response.text());lastUpdated=new Date()}catch(error){loadError=true;complaints=[];$('load-status').hidden=false;$('load-status').textContent=`Could not load the published CSV. Check the URL and access permissions. (${error.message})`;$('load-status').classList.add('error')}}
-  $('total').textContent=complaints.length;$('updated').textContent=lastUpdated?`Updated ${lastUpdated.toLocaleString()}`:'Not yet updated';if(!SHEET_CSV_URL.trim()){const status=$('load-status');status.hidden=false;status.textContent='No responses have been loaded yet. Paste the published CSV link into SHEET_CSV_URL at the top of this script to load complaints.'}else if(!loadError){$('load-status').hidden=true;$('load-status').classList.remove('error')}
-  const select=$('impact'),old=select.value;select.replaceChildren(new Option('All impact levels',''));[...new Set(complaints.map(item=>item.impact).filter(Boolean))].sort().forEach(value=>select.add(new Option(value,value)));if([...select.options].some(option=>option.value===old))select.value=old;route();
-}
-const formAction=$('form-action');if(FORM_URL.trim()){formAction.href=FORM_URL.trim()}else{formAction.setAttribute('role','button');formAction.tabIndex=0;const showFormMessage=event=>{event.preventDefault();$('form-message').textContent='The complaint form link has not been configured yet.';$('form-message').hidden=false};formAction.addEventListener('click',showFormMessage);formAction.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){showFormMessage(event)}})}
-$('search').addEventListener('input',route);$('impact').addEventListener('change',route);$('copy').addEventListener('click',copySummary);$('export').addEventListener('click',exportSummary);window.addEventListener('hashchange',route);if(!location.hash)location.hash='#/';load();
+document.getElementById('incidentForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const checks=[...document.querySelectorAll('#problems input:checked')].map(x=>x.value);
+ if(!checks.length){alert('Please select at least one problem experienced.');return;}
+ const data={};
+ new FormData(this).forEach((v,k)=>data[k]=v);
+ data['Problems experienced']=checks.join('; ');
+ data['Declaration']='Confirmed';
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='miva-examination-incident-report.json';a.click();
+ URL.revokeObjectURL(url);
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.textContent='Your report has been prepared and downloaded to this device. It has NOT been sent to the university. To collect reports centrally from all students, publish the questions through Google Forms or connect this page to a secure submission service.';
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+});
 </script>
 </body>
 </html>
