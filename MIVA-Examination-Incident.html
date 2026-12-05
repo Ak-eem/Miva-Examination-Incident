@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Miva Examination Incident Report</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b4d;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:720px;margin:auto;padding:18px 14px 40px}
+header{background:#102a43;color:#fff;padding:24px 20px;border-radius:18px;margin-bottom:18px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:23px;line-height:1.2;margin:9px 0}header p{font-size:14px;line-height:1.55;margin:10px 0 0;color:#e6edf5}
+.notice{background:#fff8e6;border:1px solid #f1d28a;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin:14px 0}
+form{background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:18px}
+.section{font-weight:700;font-size:16px;margin:8px 0 16px;color:#102a43}
+.field{margin:0 0 17px}label,.question{display:block;font-weight:650;font-size:14px;margin-bottom:7px}
+.req{color:#b42318}input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172b4d}
+textarea{min-height:112px;resize:vertical}
+.choices{display:grid;gap:9px}.choice{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;line-height:1.4}.choice input{width:19px;height:19px;flex:0 0 19px;margin:0;accent-color:#176b87}
+small{display:block;color:#62748a;margin-top:5px;line-height:1.4}
+button{width:100%;border:0;border-radius:11px;padding:14px 16px;background:#176b87;color:#fff;font:700 16px system-ui;cursor:pointer;margin-top:8px}
+#result{display:none;background:#eaf7ef;border:1px solid #a6d9b8;color:#14532d;padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}
+footer{text-align:center;color:#64748b;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Miva Open University</div>
+<h1>Examination Incident &amp; Complaint Report</h1>
+<p>For all Computer Science and Cybersecurity students. Use this form to document a problem experienced during one examination.</p>
+</header>
+<div class="notice"><strong>Important:</strong> Submit a separate report for each affected examination/course. Give accurate details. This file is a phone-friendly form template; it does not transmit responses to the university until connected to an online form service.</div>
+<form id="incidentForm">
+<div class="section">Student information</div>
+<div class="field"><label for="name">Full name <span class="req">*</span></label><input id="name" name="Full name" required autocomplete="name"></div>
+<div class="field"><label for="matric">Matriculation number <span class="req">*</span></label><input id="matric" name="Matriculation number" required></div>
+<div class="field"><label for="programme">Programme of study <span class="req">*</span></label><select id="programme" name="Programme of study" required><option value="">Choose one</option><option>Computer Science</option><option>Cybersecurity</option></select></div>
+<div class="field"><label for="level">Academic level <span class="req">*</span></label><select id="level" name="Academic level" required><option value="">Choose level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+<div class="section">Examination details</div>
+<div class="field"><label for="centre">Examination centre <span class="req">*</span></label><input id="centre" name="Examination centre" required></div>
+<div class="field"><label for="state">State where the centre is located <span class="req">*</span></label><input id="state" name="State" required></div>
+<div class="field"><label for="code">Course code <span class="req">*</span></label><input id="code" name="Course code" required></div>
+<div class="field"><label for="title">Course title <span class="req">*</span></label><input id="title" name="Course title" required></div>
+<div class="field"><label for="date">Date of examination <span class="req">*</span></label><input id="date" name="Date of examination" type="date" required></div>
+<div class="section">Incident details</div>
+<div class="field"><span class="question">What problems did you experience? <span class="req">*</span></span><small>Select all that apply.</small><div class="choices" id="problems">
+<label class="choice"><input type="checkbox" value="Computer malfunction">Computer malfunction</label>
+<label class="choice"><input type="checkbox" value="Computer freezing or hanging">Computer freezing or hanging</label>
+<label class="choice"><input type="checkbox" value="Poor internet connectivity">Poor internet connectivity</label>
+<label class="choice"><input type="checkbox" value="Internet/network failure">Internet/network failure</label>
+<label class="choice"><input type="checkbox" value="Unable to log in">Unable to log in</label>
+<label class="choice"><input type="checkbox" value="Examination portal crashed">Examination portal crashed</label>
+<label class="choice"><input type="checkbox" value="Questions failed to load">Questions failed to load</label>
+<label class="choice"><input type="checkbox" value="Unable to submit answers">Unable to submit answers</label>
+<label class="choice"><input type="checkbox" value="Power outage">Power outage</label>
+<label class="choice"><input type="checkbox" value="Insufficient working computers">Insufficient working computers</label>
+<label class="choice"><input type="checkbox" value="Delayed examination commencement">Delayed examination commencement</label>
+<label class="choice"><input type="checkbox" value="Examination terminated unexpectedly">Examination terminated unexpectedly</label>
+<label class="choice"><input type="checkbox" value="Examination time lost">Examination time lost</label>
+<label class="choice"><input type="checkbox" value="Invigilation/centre management issue">Invigilation/centre management issue</label>
+<label class="choice"><input type="checkbox" value="Other">Other</label>
+</div></div>
+<div class="field"><label for="description">Describe exactly what happened <span class="req">*</span></label><textarea id="description" name="Description" required placeholder="Explain what happened and how it affected your examination."></textarea></div>
+<div class="field"><label for="duration">Approximately how long did the problem last? <span class="req">*</span></label><select id="duration" name="Duration" required><option value="">Choose one</option><option>Less than 5 minutes</option><option>5–15 minutes</option><option>16–30 minutes</option><option>31–60 minutes</option><option>More than 1 hour</option><option>Throughout the examination</option><option>Not sure</option></select></div>
+<div class="field"><label for="impact">How did the problem affect your examination? <span class="req">*</span></label><select id="impact" name="Impact" required><option value="">Choose one</option><option>No significant effect</option><option>I lost some examination time</option><option>I could not answer some questions</option><option>I could not complete the examination</option><option>I was unable to participate in the examination</option><option>Other</option></select></div>
+<div class="field"><label for="extra">Was additional examination time provided? <span class="req">*</span></label><select id="extra" name="Additional time" required><option value="">Choose one</option><option>Yes, sufficient additional time</option><option>Yes, but insufficient additional time</option><option>No additional time was provided</option><option>Not applicable</option></select></div>
+<div class="field"><label for="reported">Did you report the problem to an invigilator or centre administrator? <span class="req">*</span></label><select id="reported" name="Reported" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>I tried, but nobody responded</option></select></div>
+<div class="field"><label for="action">What action did the examination centre take?</label><textarea id="action" name="Centre action" placeholder="Optional"></textarea></div>
+<div class="field"><span class="question">Declaration <span class="req">*</span></span><label class="choice"><input id="declaration" type="checkbox" required><span>I confirm that this report is accurate and reflects my actual examination experience.</span></label></div>
+<button type="submit">Prepare my report</button>
+<div id="result" role="status"></div>
+</form>
+<footer>Miva Open University · Computer Science &amp; Cybersecurity</footer>
+</div>
+<script>
+document.getElementById('incidentForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const checks=[...document.querySelectorAll('#problems input:checked')].map(x=>x.value);
+ if(!checks.length){alert('Please select at least one problem experienced.');return;}
+ const data={};
+ new FormData(this).forEach((v,k)=>data[k]=v);
+ data['Problems experienced']=checks.join('; ');
+ data['Declaration']='Confirmed';
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='miva-examination-incident-report.json';a.click();
+ URL.revokeObjectURL(url);
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.textContent='Your report has been prepared and downloaded to this device. It has NOT been sent to the university. To collect reports centrally from all students, publish the questions through Google Forms or connect this page to a secure submission service.';
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
