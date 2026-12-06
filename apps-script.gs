@@ -13,24 +13,30 @@
  */
 
 // Replace this placeholder with the ID of the Google Sheet.
-const SPREADSHEET_ID = 'PASTE_SHEET_ID_HERE';
+const SPREADSHEET_ID = '1CrhGlIt8W1cfn11PMVHuRzULW9m7Be20Qd3E_HsxMwE';
 const SHEET_NAME = 'Reports';
 
-// Keep this order in sync with the report rows written below.
+// Column headers. Each one (after Timestamp) must match a form field name exactly,
+// because the form sends its answers keyed by these names.
 const HEADERS = [
   'Timestamp',
-  'Name',
-  'Matric number',
-  'Level',
-  'Programme',
+  'Full name',
+  'Matriculation number',
+  'Academic level',
+  'Programme of study',
   'Course code',
-  'Exam date',
-  'Exam time',
-  'Centre',
-  'Problems',
+  'Course title',
+  'Date of examination',
+  'Examination centre',
+  'State',
+  'Duration',
+  'Problems experienced',
   'Description',
-  'Declaration accepted',
-  'Source'
+  'Impact',
+  'Reported',
+  'Additional time',
+  'Centre action',
+  'Declaration'
 ];
 
 /**
@@ -77,21 +83,11 @@ function appendRow_(payload) {
     "yyyy-MM-dd'T'HH:mm:ssXXX"
   );
 
-  var row = [
-    timestamp,
-    valueOrBlank_(payload['Name']),
-    valueOrBlank_(payload['Matric number']),
-    valueOrBlank_(payload['Level']),
-    valueOrBlank_(payload['Programme']),
-    valueOrBlank_(payload['Course code']),
-    valueOrBlank_(payload['Exam date']),
-    valueOrBlank_(payload['Exam time']),
-    valueOrBlank_(payload['Centre']),
-    normalizeProblems_(payload['Problems']),
-    valueOrBlank_(payload['Description']),
-    valueOrBlank_(payload['Declaration accepted']),
-    valueOrBlank_(payload['Source'])
-  ];
+  var row = HEADERS.map(function (header) {
+    if (header === 'Timestamp') return timestamp;
+    if (header === 'Problems experienced') return normalizeProblems_(payload[header]);
+    return valueOrBlank_(payload[header]);
+  });
 
   sheet.appendRow(row);
 }
