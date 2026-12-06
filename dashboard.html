@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Miva Open University | Examination Incident Dashboard</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b4d;background:#f3f6fa;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-width:320px}.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 40px}header{background:#102a43;color:#fff;padding:24px 24px 22px;border-radius:18px;margin-bottom:18px}header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.82}h1{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:8px 0 5px}header p{margin:0;color:#e6edf5;line-height:1.5}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.button{border:0;border-radius:10px;background:#176b87;color:#fff;font:650 14px system-ui,sans-serif;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:hover,.button:hover{background:#125873}button.secondary{background:#fff;color:#176b87;border:1px solid #cbd5e1}button.secondary:hover{background:#eef5f8}button:focus-visible,input:focus-visible{outline:3px solid #86c5d8;outline-offset:2px}.meta{color:#62748a;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metric,.panel,.category-card,.report{background:#fff;border:1px solid #e1e8f0;border-radius:14px}.metric{padding:17px 19px}.metric .label{font-size:13px;color:#62748a}.metric strong{display:block;font-size:27px;color:#102a43;margin-top:3px}.panel{padding:18px;margin:16px 0}.searchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.searchrow input{flex:1 1 250px}input[type=search],input[type=password]{width:100%;font:inherit;font-size:16px;color:#172b4d;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 13px}.toggle{display:flex;gap:8px;align-items:center;color:#43546a;font-size:14px}.toggle input{width:18px;height:18px;accent-color:#176b87}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-card{padding:16px;display:block;color:inherit;text-decoration:none;transition:border-color .15s}.category-card:hover{border-color:#176b87}.cardtop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.cardtop h3{font-size:15px;line-height:1.4;margin:0;font-weight:650}.count{font-weight:750;color:#102a43;white-space:nowrap}.subline{font-size:12px;color:#62748a;margin-top:5px}.bar{height:7px;border-radius:99px;background:#e7edf3;margin-top:13px;overflow:hidden}.bar span{display:block;height:100%;background:#5b9daf;border-radius:99px}.section-title{margin:22px 0 10px;font-size:17px}.back{margin-bottom:14px}.detail-title{margin:0 0 8px}.breakdown{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:1px solid #dbe5ed;background:#f7fafc;border-radius:999px;padding:6px 10px;font-size:13px}.report{padding:16px;margin:10px 0}.report h3{margin:0 0 12px;font-size:16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field .k{display:block;color:#62748a;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}.field .v{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.field.wide{grid-column:1/-1}.empty{background:#fff;border:1px dashed #b9c8d7;border-radius:14px;padding:24px;text-align:center;color:#43546a;line-height:1.55}.empty strong{color:#102a43}.notice{background:#fff8e6;border:1px solid #f1d28a;color:#574719;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin:12px 0}.loading{text-align:center;padding:42px 12px;color:#62748a}.gate{min-height:100vh;display:grid;place-items:center;padding:20px}.gatebox{width:min(100%,410px);background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:26px;box-shadow:0 8px 30px rgba(16,42,67,.08)}.gatebox h1{color:#102a43}.gatebox p{color:#62748a;line-height:1.5}.error{min-height:20px;color:#b42318;font-size:13px;margin-top:8px}footer{text-align:center;color:#64748b;font-size:12px;margin-top:24px}
+@media(max-width:650px){.wrap{padding:14px 12px 28px}header{padding:20px 17px;border-radius:14px}.cards{grid-template-columns:1fr}.metrics{gap:9px}.metric{padding:14px}.metric strong{font-size:24px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.toolbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const ADMIN_PASSCODE = 'MIVA2026'; // Change this value to update the dashboard passcode.
+const SHEET_CSV_URL = ''; // Paste the published responses CSV link (File > Share > Publish to web > Comma-separated values).
+
+const CATEGORIES = [
+  'Computer malfunction',
+  'Computer freezing or hanging',
+  'Poor internet connectivity',
+  'Internet/network failure',
+  'Unable to log in',
+  'Examination portal crashed',
+  'Questions failed to load',
+  'Unable to submit answers',
+  'Power outage',
+  'Insufficient working computers',
+  'Delayed examination commencement',
+  'Examination terminated unexpectedly',
+  'Examination time lost',
+  'Invigilation/centre management issue',
+  'Other'
+];
+const STORAGE_KEY = 'mivaIncidentDashboardAdmin';
+const app = document.getElementById('app');
+let reports = [];
+let loadedAt = null;
+let loadError = false;
+let showEmpty = false;
+let searchTerm = '';
+let authenticated = false;
+const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const categoryForSlug = new Map(CATEGORIES.map(c => [slug(c), c]));
+const norm = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+function renderGate(message = '') {
+  app.innerHTML = `<section class="gate"><form class="gatebox" id="gateForm"><div class="eyebrow" style="color:#176b87;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Miva Open University</div><h1>Admin dashboard</h1><p>Enter the administrator passcode to view examination incident responses.</p><label for="passcode">Passcode</label><input id="passcode" type="password" autocomplete="current-password" required autofocus><button type="submit">Continue</button><div class="error" id="gateError" role="alert">${esc(message)}</div></form></section>`;
+  document.getElementById('gateForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = document.getElementById('passcode');
+    if (input.value === ADMIN_PASSCODE) {
+      authenticated = true;
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
+      loadDashboard();
+    } else {
+      document.getElementById('gateError').textContent = 'Incorrect passcode. Try again.';
+      input.value = '';
+      input.focus();
+    }
+  });
+}
+
+function parseCSV(text) {
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = !quoted;
+    } else if (ch === ',' && !quoted) {
+      row.push(cell); cell = '';
+    } else if ((ch === '\n' || ch === '\r') && !quoted) {
+      row.push(cell); rows.push(row); row = []; cell = '';
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length || row.length || !rows.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(v => String(v).trim() !== ''));
+}
+
+function findColumn(headers, aliases, partial) {
+  const normalized = headers.map(norm);
+  for (const alias of aliases) {
+    const index = normalized.indexOf(norm(alias));
+    if (index >= 0) return index;
+  }
+  if (partial) {
+    const index = normalized.findIndex(h => partial(h));
+    if (index >= 0) return index;
+  }
+  return -1;
+}
+
+function mapCSV(csvText) {
+  const table = parseCSV(csvText);
+  if (table.length < 2) return [];
+  const headers = table[0].map(h => String(h).trim());
+  const col = {
+    name: findColumn(headers, ['Full name','Student name','Name','Your name'], h => h.includes('studentname') || h === 'fullname'),
+    matric: findColumn(headers, ['Matriculation number','Matric number','Matric no','Matriculation No.','Student ID','Registration number'], h => h.includes('matric') || h.includes('registrationnumber')),
+    level: findColumn(headers, ['Academic level','Level','Year of study','Study level'], h => h.includes('academiclevel') || h === 'level'),
+    examDate: findColumn(headers, ['Date of examination','Examination date','Exam date','Incident date'], h => h.includes('examinationdate') || h.includes('incidentdate')),
+    incidentTime: findColumn(headers, ['Incident time','Time of incident','Examination time','Exam time'], h => h.includes('incidenttime')),
+    timestamp: findColumn(headers, ['Timestamp','Submitted at','Submission timestamp','Created at','Date submitted'], h => h === 'timestamp' || h.includes('submittedat')),
+    problems: findColumn(headers, ['Problems experienced','What problems did you experience? Select all that apply.','What problems did you experience?','Problem experienced','Incident category','Category','Type of incident','Issue'], h => (h.includes('problem') || h.includes('incident') || h.includes('issue')) && !h.includes('description') && !h.includes('detail')),
+    description: findColumn(headers, ['Description','Describe exactly what happened','Incident description','Details'], h => h.includes('description') || h.includes('describewhathappened'))
+  };
+  const value = (cells, index) => index < 0 ? '' : String(cells[index] == null ? '' : cells[index]).trim();
+  return table.slice(1).map(cells => {
+    const problemText = value(cells, col.problems);
+    const selected = problemText.split(/[;,\n]+/).map(s => s.trim()).filter(Boolean);
+    const matched = new Set();
+    selected.forEach(item => {
+      const found = CATEGORIES.find(category => norm(category) === norm(item));
+      matched.add(found || 'Other');
+    });
+    if (!matched.size) matched.add('Other');
+    const name = value(cells, col.name);
+    const matric = value(cells, col.matric);
+    const level = value(cells, col.level);
+    const examDate = value(cells, col.examDate);
+    const incidentTime = value(cells, col.incidentTime);
+    const timestamp = value(cells, col.timestamp);
+    const description = value(cells, col.description);
+    const hasResponse = [name, matric, level, examDate, incidentTime, timestamp, description, problemText].some(Boolean);
+    return {name, matric, level, examDate, incidentTime, timestamp, description, problems: [...matched], rawProblems: problemText, hasResponse};
+  }).filter(report => report.hasResponse);
+}
+
+function studentKey(report) {
+  if (report.matric) return `id:${norm(report.matric)}`;
+  if (report.name) return `name:${norm(report.name)}`;
+  return '';
+}
+function distinctStudents(items) {
+  return new Set(items.map(studentKey).filter(Boolean)).size;
+}
+function countFor(category) { return reports.filter(r => r.problems.includes(category)).length; }
+function formatDateTime(report) {
+  const date = report.examDate;
+  const time = report.incidentTime;
+  if (date && time) return `${date} · ${time}`;
+  if (date && report.timestamp) return `${date} · reported ${report.timestamp}`;
+  return date || time || report.timestamp || '—';
+}
+function reportCard(report, index) {
+  const name = report.name || 'Anonymous';
+  const date = formatDateTime(report);
+  const level = report.level || '—';
+  return `<article class="report"><h3>Report ${index + 1}</h3><div class="fields">
+    <div class="field"><span class="k">Student name</span><div class="v">${esc(name)}</div></div>
+    <div class="field"><span class="k">Matriculation</span><div class="v">${esc(report.matric || '—')}</div></div>
+    <div class="field"><span class="k">Level</span><div class="v">${esc(level)}</div></div>
+    <div class="field"><span class="k">Incident date / time</span><div class="v">${esc(date)}</div></div>
+    <div class="field wide"><span class="k">Problems</span><div class="v">${esc(report.rawProblems || report.problems.join('; '))}</div></div>
+    <div class="field wide"><span class="k">Description</span><div class="v">${esc(report.description || '—')}</div></div>
+  </div></article>`;
+}
+function emptyState() {
+  const reason = loadError ? 'The response CSV could not be loaded.' : 'No responses are available yet.';
+  return `<div class="empty"><strong>No responses loaded.</strong><br>${reason}<br>Paste the published responses CSV link into <code>SHEET_CSV_URL</code> at the top of <code>dashboard.html</code>.</div>`;
+}
+function renderDashboard() {
+  if (!authenticated) return renderGate();
+  const route = location.hash || '#/';
+  const detailMatch = route.match(/^#\/category\/([^/]+)\/?$/);
+  const category = detailMatch ? categoryForSlug.get(decodeURIComponent(detailMatch[1])) : null;
+  if (detailMatch && !category) { location.hash = '#/'; return; }
+  const latest = loadedAt ? new Date(loadedAt).toLocaleString() : 'Not loaded';
+  const top = `<div class="wrap"><header><div class="eyebrow">Miva Open University</div><h1>Examination Incident Dashboard</h1><p>Administrative overview of examination incident reports.</p></header>`;
+  const foot = `<footer>Miva Open University · Computer Science &amp; Cybersecurity</footer></div>`;
+  if (category) {
+    const items = reports.filter(r => r.problems.includes(category));
+    const levels = new Map();
+    items.forEach(r => { const label = r.level || 'Not specified'; levels.set(label, (levels.get(label) || 0) + 1); });
+    const breakdown = [...levels.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+    app.innerHTML = `${top}<button class="secondary back" type="button" id="backButton">← Back to summary</button><h2 class="detail-title">${esc(category)}</h2><div class="metrics"><div class="metric"><span class="label">Reports in category</span><strong>${items.length}</strong></div><div class="metric"><span class="label">Distinct students</span><strong>${distinctStudents(items)}</strong></div></div><section class="panel"><strong>Academic-level breakdown</strong><div class="breakdown">${breakdown.length ? breakdown.map(([label,n]) => `<span class="chip">${esc(label)}: ${n}</span>`).join('') : '<span class="meta">No level information available.</span>'}</div></section><h2 class="section-title">All reports (${items.length})</h2>${items.length ? items.map(reportCard).join('') : '<div class="empty">No reports in this category.</div>'}${foot}`;
+    document.getElementById('backButton').addEventListener('click', () => { searchTerm = ''; location.hash = '#/'; });
+    return;
+  }
+  const totalStudents = distinctStudents(reports);
+  if (searchTerm.trim()) {
+    const query = searchTerm.trim().toLowerCase();
+    const found = reports.filter(r => [r.name,r.matric,r.level,r.examDate,r.incidentTime,r.timestamp,r.description,r.rawProblems,r.problems.join(' ')].join(' ').toLowerCase().includes(query));
+    app.innerHTML = `${top}<div class="toolbar"><div class="meta">Last updated: ${esc(latest)}</div><div class="actions"><button class="secondary" id="clearSearch">Back to summary</button><button id="copySummary">Copy summary</button></div></div><section class="panel"><label for="search">Search all reports</label><div class="searchrow"><input id="search" type="search" value="${esc(searchTerm)}" placeholder="Search name, matriculation, problem, description…"></div></section><h2 class="section-title">Search results (${found.length})</h2>${found.length ? found.map(reportCard).join('') : '<div class="empty">No reports match this search.</div>'}${foot}`;
+    bindSearch();
+    document.getElementById('clearSearch').addEventListener('click', () => { searchTerm = ''; renderDashboard(); });
+    document.getElementById('copySummary').addEventListener('click', copySummary);
+    return;
+  }
+  if (!reports.length) {
+    app.innerHTML = `${top}<div class="toolbar"><span class="meta">Last updated: ${esc(latest)}</span><button class="secondary" id="reload">Reload CSV</button></div>${emptyState()}${foot}`;
+    document.getElementById('reload').addEventListener('click', loadCSV);
+    return;
+  }
+  const ordered = CATEGORIES.map((name, index) => ({name,index,count:countFor(name)})).filter(c => showEmpty || c.count > 0).sort((a,b) => b.count-a.count || a.index-b.index);
+  const max = Math.max(1, ...ordered.map(c => c.count));
+  app.innerHTML = `${top}<div class="toolbar"><span class="meta">Last updated: ${esc(latest)}</span><div class="actions"><button id="copySummary">Copy summary</button><button class="secondary" id="reload">Reload CSV</button></div></div><div class="metrics"><div class="metric"><span class="label">Total reports</span><strong>${reports.length}</strong></div><div class="metric"><span class="label">Distinct students</span><strong>${totalStudents}</strong></div></div><section class="panel"><label for="search">Search all reports</label><div class="searchrow"><input id="search" type="search" placeholder="Search name, matriculation, problem, description…" value="${esc(searchTerm)}"></div></section><div class="toolbar"><h2 class="section-title" style="margin:0">Reports by category</h2><label class="toggle"><input id="showEmpty" type="checkbox" ${showEmpty ? 'checked' : ''}> Show empty categories</label></div><div class="cards">${ordered.map(c => {const pct = reports.length ? Math.round(c.count / reports.length * 100) : 0; return `<a class="category-card" href="#/category/${slug(c.name)}"><div class="cardtop"><h3>${esc(c.name)}</h3><span class="count">${c.count}</span></div><div class="subline">${pct}% of reports</div><div class="bar" aria-label="${pct}% of reports"><span style="width:${Math.max(c.count ? 3 : 0, c.count/max*100)}%"></span></div></a>`;}).join('')}</div>${foot}`;
+  bindSearch();
+  document.getElementById('showEmpty').addEventListener('change', event => { showEmpty = event.target.checked; renderDashboard(); });
+  document.getElementById('copySummary').addEventListener('click', copySummary);
+  document.getElementById('reload').addEventListener('click', loadCSV);
+}
+function bindSearch() {
+  const input = document.getElementById('search');
+  input.addEventListener('input', () => { searchTerm = input.value; renderDashboard(); const next = document.getElementById('search'); next.focus(); next.setSelectionRange(searchTerm.length, searchTerm.length); });
+}
+async function copySummary() {
+  const lines = ['Miva Open University — Examination Incident Summary', `Total reports: ${reports.length}`, `Distinct students: ${distinctStudents(reports)}`, '', 'Reports by category:'];
+  CATEGORIES.forEach(category => lines.push(`${category}: ${countFor(category)}`));
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'));
+    const button = document.getElementById('copySummary');
+    if (button) { const old = button.textContent; button.textContent = 'Copied'; setTimeout(() => { if (button.isConnected) button.textContent = old; }, 1500); }
+  } catch (_) { window.prompt('Copy this summary:', lines.join('\n')); }
+}
+async function loadCSV() {
+  if (!authenticated) return;
+  if (!SHEET_CSV_URL.trim()) {
+    reports = []; loadError = false; loadedAt = new Date().toISOString(); renderDashboard(); return;
+  }
+  app.innerHTML = `<div class="wrap"><header><div class="eyebrow">Miva Open University</div><h1>Examination Incident Dashboard</h1></header><div class="loading" role="status">Loading responses…</div></div>`;
+  try {
+    const response = await fetch(SHEET_CSV_URL, {cache:'no-store'});
+    if (!response.ok) throw new Error('CSV request failed');
+    const text = await response.text();
+    reports = mapCSV(text);
+    loadError = false;
+    loadedAt = new Date().toISOString();
+  } catch (_) {
+    reports = []; loadError = true; loadedAt = new Date().toISOString();
+  }
+  renderDashboard();
+}
+function loadDashboard() {
+  renderDashboard();
+  loadCSV();
+}
+window.addEventListener('hashchange', () => { if (authenticated) renderDashboard(); });
+try { authenticated = localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) { authenticated = false; }
+if (authenticated) loadDashboard(); else renderGate();
+</script>
+</body>
+</html>
