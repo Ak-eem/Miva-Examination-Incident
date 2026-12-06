@@ -31,7 +31,7 @@ footer{text-align:center;color:#64748b;font-size:12px;margin-top:16px}
 <h1>Examination Incident &amp; Complaint Report</h1>
 <p>For all Computer Science and Cybersecurity students. Use this form to document a problem experienced during one examination.</p>
 </header>
-<div class="notice"><strong>Important:</strong> Submit a separate report for each affected examination/course. Give accurate details. This file is a phone-friendly form template; it does not transmit responses to the university until connected to an online form service.</div>
+<div class="notice"><strong>Important:</strong> Submit a separate report for each affected examination/course. Give accurate details. This form sends your report to the university's incident records.</div>
 <form id="incidentForm">
 <div class="section">Student information</div>
 <div class="field"><label for="name">Full name <span class="req">*</span></label><input id="name" name="Full name" required autocomplete="name"></div>
@@ -63,16 +63,16 @@ footer{text-align:center;color:#64748b;font-size:12px;margin-top:16px}
 <label class="choice"><input type="checkbox" value="Other">Other</label>
 </div></div>
 <div class="field"><label for="description">Describe exactly what happened <span class="req">*</span></label><textarea id="description" name="Description" required placeholder="Explain what happened and how it affected your examination."></textarea></div>
-<div class="field"><label for="duration">Approximately how long did the problem last? <span class="req">*</span></label><select id="duration" name="Duration" required><option value="">Choose one</option><option>Less than 5 minutes</option><option>5–15 minutes</option><option>16–30 minutes</option><option>31–60 minutes</option><option>More than 1 hour</option><option>Throughout the examination</option><option>Not sure</option></select></div>
+<div class="field"><label for="duration">Approximately how long did the problem last? <span class="req">*</span></label><select id="duration" name="Duration" required><option value="">Choose one</option><option>Less than 5 minutes</option><option>5-15 minutes</option><option>16-30 minutes</option><option>31-60 minutes</option><option>More than 1 hour</option><option>Throughout the examination</option><option>Not sure</option></select></div>
 <div class="field"><label for="impact">How did the problem affect your examination? <span class="req">*</span></label><select id="impact" name="Impact" required><option value="">Choose one</option><option>No significant effect</option><option>I lost some examination time</option><option>I could not answer some questions</option><option>I could not complete the examination</option><option>I was unable to participate in the examination</option><option>Other</option></select></div>
 <div class="field"><label for="extra">Was additional examination time provided? <span class="req">*</span></label><select id="extra" name="Additional time" required><option value="">Choose one</option><option>Yes, sufficient additional time</option><option>Yes, but insufficient additional time</option><option>No additional time was provided</option><option>Not applicable</option></select></div>
 <div class="field"><label for="reported">Did you report the problem to an invigilator or centre administrator? <span class="req">*</span></label><select id="reported" name="Reported" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>I tried, but nobody responded</option></select></div>
 <div class="field"><label for="action">What action did the examination centre take?</label><textarea id="action" name="Centre action" placeholder="Optional"></textarea></div>
 <div class="field"><span class="question">Declaration <span class="req">*</span></span><label class="choice"><input id="declaration" type="checkbox" required><span>I confirm that this report is accurate and reflects my actual examination experience.</span></label></div>
-<button type="submit">Prepare my report</button>
+<button type="submit">Submit my report</button>
 <div id="result" role="status"></div>
 </form>
-<footer>Miva Open University · Computer Science &amp; Cybersecurity</footer>
+<footer>Miva Open University - Computer Science &amp; Cybersecurity</footer>
 </div>
 <script>
 document.getElementById('incidentForm').addEventListener('submit',function(e){
@@ -83,14 +83,12 @@ document.getElementById('incidentForm').addEventListener('submit',function(e){
  new FormData(this).forEach((v,k)=>data[k]=v);
  data['Problems experienced']=checks.join('; ');
  data['Declaration']='Confirmed';
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='miva-examination-incident-report.json';a.click();
- URL.revokeObjectURL(url);
+ const SUBMIT_ENDPOINT='https://script.google.com/macros/s/AKfycbxqZ5fpuGhVf-gOiEFVsLV7vFbh45bynbpGZ5wwj68R408jOXCTYCtauHolv7AsodkNqA/exec';
  const result=document.getElementById('result');
  result.style.display='block';
- result.textContent='Your report has been prepared and downloaded to this device. It has NOT been sent to the university. To collect reports centrally from all students, publish the questions through Google Forms or connect this page to a secure submission service.';
+ result.textContent='Submitting your report...';
  result.scrollIntoView({behavior:'smooth',block:'center'});
+ fetch(SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error('rejected');result.textContent='Your report has been submitted and recorded.';}).catch(()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='miva-examination-incident-report.json';a.click();URL.revokeObjectURL(url);result.textContent='Submission failed, so your report was downloaded to this device instead.';});
 });
 </script>
 </body>
